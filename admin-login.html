@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Sign In — Christ the Cornerstone Model College</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="stylesheet" href="assets/css/admin.css" />
+</head>
+<body data-page="admin-login">
+
+  <div class="admin-login-page">
+
+    <!-- LEFT BRAND PANEL -->
+    <div class="login-brand-panel">
+      <div class="brand-panel-logo">
+        <div class="brand-logo-mark">CC</div>
+        <span>
+          <strong>Cornerstone College</strong>
+          <small>Est. 2008 · Admin Portal</small>
+        </span>
+      </div>
+
+      <div class="brand-panel-tagline">
+        <h2>Manage Your<br>School's <em>Digital Presence</em></h2>
+        <p>Publish announcements, news, upcoming events, videos, academic information, and photo galleries — all synchronised live with your school website.</p>
+      </div>
+
+      <div class="brand-stats">
+        <div class="brand-stat">
+          <strong>Live</strong>
+          <span>Real-Time Sync</span>
+        </div>
+        <div class="brand-stat">
+          <strong>RLS</strong>
+          <span>Protected Data</span>
+        </div>
+        <div class="brand-stat">
+          <strong>Cloud</strong>
+          <span>Media Storage</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT LOGIN FORM -->
+    <div class="login-form-panel">
+      <div class="login-card">
+
+        <!-- Config warning banner (only shown if SUPABASE_URL/ANON_KEY not set) -->
+        <div class="login-error-msg" id="configWarning" role="alert" style="display:none; background:#fef7e0; color:#9a5b00; border-color:rgba(227,116,0,0.25);"></div>
+
+        <!-- VIEW 1: SIGN IN -->
+        <div id="loginView">
+          <h1>Admin Sign In</h1>
+          <p class="login-sub">Sign in with your authorised administrator email and password.</p>
+
+          <!-- Error message -->
+          <div class="login-error-msg" id="loginError" role="alert"></div>
+
+          <form id="loginForm" novalidate autocomplete="on">
+
+            <div class="form-group">
+              <label class="form-label" for="loginEmail">Administrator Email</label>
+              <div class="form-input-wrap">
+                <span class="form-icon">✉️</span>
+                <input
+                  type="email"
+                  id="loginEmail"
+                  class="form-control"
+                  placeholder="admin@cornerstonecollege.com"
+                  autocomplete="email"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <label class="form-label" for="loginPassword" style="margin-bottom:0;">Password</label>
+                <button type="button" id="showResetViewBtn" class="auth-text-link">Forgot password?</button>
+              </div>
+              <div class="form-input-wrap">
+                <span class="form-icon">🔒</span>
+                <input
+                  type="password"
+                  id="loginPassword"
+                  class="form-control"
+                  placeholder="Enter your password"
+                  autocomplete="current-password"
+                  required
+                />
+                <button type="button" class="form-toggle-pw" id="pwToggle" aria-label="Toggle password visibility">👁️</button>
+              </div>
+            </div>
+
+            <button type="submit" class="btn-login" id="loginSubmitBtn">
+              <span id="loginBtnLabel">Sign In to Dashboard</span>
+              <span>→</span>
+            </button>
+
+          </form>
+        </div>
+
+        <!-- VIEW 2: FORGOT PASSWORD -->
+        <div id="resetView" style="display:none;">
+          <h1>Reset Password</h1>
+          <p class="login-sub">Enter your administrator email to receive a secure password reset link.</p>
+
+          <div class="login-error-msg" id="resetError" role="alert"></div>
+          <div class="notice-banner success" id="resetSuccess" style="display:none;"></div>
+
+          <form id="resetForm" novalidate>
+            <div class="form-group">
+              <label class="form-label" for="resetEmail">Administrator Email</label>
+              <div class="form-input-wrap">
+                <span class="form-icon">✉️</span>
+                <input
+                  type="email"
+                  id="resetEmail"
+                  class="form-control"
+                  placeholder="admin@cornerstonecollege.com"
+                  autocomplete="email"
+                  required
+                />
+              </div>
+            </div>
+
+            <button type="submit" class="btn-login" id="resetSubmitBtn">
+              <span id="resetBtnLabel">Send Reset Link</span>
+              <span>→</span>
+            </button>
+          </form>
+
+          <div class="login-back-link" style="margin-top:16px;">
+            <button type="button" id="backToLoginBtn" class="auth-text-link">← Back to Sign In</button>
+          </div>
+        </div>
+
+        <!-- VIEW 3: SET NEW PASSWORD (after clicking recovery link) -->
+        <div id="recoveryView" style="display:none;">
+          <h1>Set New Password</h1>
+          <p class="login-sub">Choose a strong new password for your administrator account.</p>
+
+          <div class="login-error-msg" id="recoveryError" role="alert"></div>
+
+          <form id="recoveryForm" novalidate>
+            <div class="form-group">
+              <label class="form-label" for="newPassword">New Password</label>
+              <div class="form-input-wrap">
+                <span class="form-icon">🔒</span>
+                <input
+                  type="password"
+                  id="newPassword"
+                  class="form-control"
+                  placeholder="Minimum 8 characters"
+                  autocomplete="new-password"
+                  minlength="8"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="confirmNewPassword">Confirm New Password</label>
+              <div class="form-input-wrap">
+                <span class="form-icon">🔒</span>
+                <input
+                  type="password"
+                  id="confirmNewPassword"
+                  class="form-control"
+                  placeholder="Re-enter new password"
+                  autocomplete="new-password"
+                  minlength="8"
+                  required
+                />
+              </div>
+            </div>
+
+            <button type="submit" class="btn-login" id="recoverySubmitBtn">
+              <span id="recoveryBtnLabel">Update Password</span>
+              <span>→</span>
+            </button>
+          </form>
+        </div>
+
+        <div class="login-back-link">
+          <a href="index.html">← Back to School Website</a>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="assets/js/env.js"></script>
+  <script src="assets/js/supabase-client.js"></script>
+  <script src="assets/js/admin.js"></script>
+</body>
+</html>

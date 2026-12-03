@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us — Cornerstone Group Of Schools, Oyo</title>
+  <meta name="description" content="Reach out to us, book a school visit, or check our campus location in Oyo State, Nigeria." />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <style>
+    /* Custom Contact styles */
+    .page-header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: var(--white);
+      padding: 80px 0;
+      text-align: center;
+    }
+    .page-header h1 {
+      color: var(--white);
+      font-size: 3rem;
+      margin-bottom: 12px;
+    }
+    .breadcrumbs {
+      font-family: var(--font-head);
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.7);
+    }
+    .breadcrumbs a {
+      color: var(--secondary);
+    }
+    .map-container {
+      margin-top: 60px;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid rgba(10, 61, 37, 0.08);
+      height: 400px;
+      position: relative;
+      background-color: var(--light-bg);
+    }
+    .map-placeholder {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+      background: radial-gradient(circle at center, rgba(10, 61, 37, 0.02) 0%, rgba(10, 61, 37, 0.08) 100%);
+    }
+    .map-placeholder-icon {
+      font-size: 3rem;
+      margin-bottom: 12px;
+      color: var(--primary);
+    }
+    .map-placeholder h3 {
+      font-size: 1.5rem;
+      margin-bottom: 8px;
+    }
+    .map-placeholder p {
+      color: var(--muted);
+      max-width: 480px;
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+    }
+    @media (max-width: 640px) {
+      .page-header h1 { font-size: 2.2rem; }
+    }
+  </style>
+</head>
+<body data-page="contact">
+
+  <!-- TOP CONTACT BAR -->
+  <div class="top-bar">
+    <div class="container top-bar-inner">
+      <div class="top-bar-left">
+        📍 <span data-setting="address">New Iyaji Layout, Oyo, Oyo State, Nigeria</span> &nbsp;·&nbsp; <strong data-setting="admissions_badge">2026/2027 Admissions Open</strong>
+      </div>
+      <div class="top-bar-right">
+        <a href="https://wa.me/2348060307628" target="_blank" data-setting="whatsapp_link">WhatsApp Chat</a>
+        <a href="mailto:info@cornerstonecollege.com" data-setting="email_info_link">info@cornerstonecollege.com</a>
+        <a href="tel:+2348060307628" data-setting="phone_link">+234 806 030 7628</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav id="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="nav-logo" id="navLogo">
+       <img src="assets/img/logo.webp" loading="lazy" alt="Christ the Cornerstone Model College" >
+        <span class="brand-text">
+          <strong>Cornerstone Group Of Schools</strong>
+          <small>Est. 2008 · Day &amp; Boarding</small>
+        </span>
+      </a>
+
+      <!-- DESKTOP NAV ITEMS -->
+      <ul class="nav-links mega-nav" id="desktopNav">
+        <li class="mega-item"><a href="index.html">Home</a></li>
+
+        <li class="mega-item has-mega">
+          <span class="mega-trigger-wrap">
+            <a href="about.html" class="mega-trigger">About</a>
+            <button class="mega-caret" type="button" aria-label="Toggle About menu" aria-expanded="false">
+              <svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5 6 6.5 11 1.5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </span>
+          <div class="mega-panel">
+            <div class="mega-panel-inner">
+              <div class="mega-col">
+                <div class="mega-col-title">Our School</div>
+                <ul class="mega-links">
+                  <li><a href="about.html#story">Our Story</a></li>
+                  <li><a href="about.html#mission">Mission &amp; Vision</a></li>
+                  <li><a href="about.html#culture">Core Culture</a></li>
+                  <li><a href="about.html#leadership">Leadership Team</a></li>
+                </ul>
+              </div>
+              <div class="mega-feature">
+                <div class="mega-feature-label">Est. 2008</div>
+                <div class="mega-feature-title">Shaping Oyo's Brightest Minds for nearly two decades.</div>
+                <div class="mega-feature-body">A co-educational Christian institution providing preschool, primary, and secondary learning on a secure, nurturing campus.</div>
+                <a href="about.html" class="mega-feature-link">Learn more →</a>
+              </div>
+            </div>
+          </div>
+        </li>
+
+        <li class="mega-item has-mega">
+          <span class="mega-trigger-wrap">
+            <a href="programmes.html" class="mega-trigger">Programmes</a>
+            <button class="mega-caret" type="button" aria-label="Toggle Programmes menu" aria-expanded="false">
+              <svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5 6 6.5 11 1.5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </span>
+          <div class="mega-panel mega-panel-3col">
+            <div class="mega-panel-inner">
+              <div class="mega-col">
+                <div class="mega-col-title">Academic Levels</div>
+                <ul class="mega-links">
+                  <li><a href="programmes.html#preschool">Preschool &amp; Nursery</a></li>
+                  <li><a href="programmes.html#primary">Primary School</a></li>
+                  <li><a href="programmes.html#secondary">Secondary School</a></li>
+                </ul>
+              </div>
+              <div class="mega-col">
+                <div class="mega-col-title">Enrichment</div>
+                <ul class="mega-links">
+                  <li><a href="programmes.html#ict">STEM &amp; Digital Lab</a></li>
+                  <li><a href="programmes.html#clubs">Recreational Clubs</a></li>
+                  <li><a href="programmes.html#sports">Sports &amp; Athletics</a></li>
+                  <li><a href="programmes.html#arts">Arts &amp; Culture</a></li>
+                </ul>
+              </div>
+              <div class="mega-feature">
+                <div class="mega-feature-label">WAEC Results</div>
+                <div class="mega-feature-title">Consistent Top Academic Performers in Oyo.</div>
+                <div class="mega-feature-body">Dedicated educators combined with our modern learning facilities guarantee strong success rates in national and international examinations.</div>
+                <a href="about.html" class="mega-feature-link">Our Achievements →</a>
+              </div>
+            </div>
+          </div>
+        </li>
+
+        <li class="mega-item has-mega">
+          <span class="mega-trigger-wrap">
+            <a href="admissions.html" class="mega-trigger">Admissions</a>
+            <button class="mega-caret" type="button" aria-label="Toggle Admissions menu" aria-expanded="false">
+              <svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5 6 6.5 11 1.5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </span>
+          <div class="mega-panel">
+            <div class="mega-panel-inner">
+              <div class="mega-col">
+                <div class="mega-col-title">Apply</div>
+                <ul class="mega-links">
+                  <li><a href="admissions.html#process">Admission Steps</a></li>
+                  <li><a href="admissions.html#requirements">Entry Requirements</a></li>
+                  <li><a href="admissions.html#fees">Fees &amp; Billing</a></li>
+                  <li><a href="admissions.html#faq">Admissions FAQs</a></li>
+                </ul>
+              </div>
+              <div class="mega-feature">
+                <div class="mega-feature-label">Enrollment Open</div>
+                <div class="mega-feature-title">Limited boarding and day school vacancies available.</div>
+                <div class="mega-feature-body">Begin with purchasing our application form online or visiting the administrative block directly.</div>
+                <a href="admissions.html" class="mega-feature-link">Apply Now →</a>
+              </div>
+            </div>
+          </div>
+        </li>
+
+        <li class="mega-item active"><a href="contact.html">Contact Us</a></li>
+      </ul>
+
+      <div class="nav-cta-group">
+        <a href="admissions.html#portal" class="btn btn-outline btn-sm">Portal</a>
+        <a href="admissions.html" class="btn btn-secondary btn-sm">Apply Now →</a>
+      </div>
+
+      <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- MOBILE NAV OVERLAY -->
+  <div class="mobile-nav" id="mobileNav" aria-hidden="true" role="dialog" aria-label="Navigation menu">
+    <div class="mobile-nav-head">
+      <a href="index.html" class="nav-logo">
+        <img src="assets/img/logo.jpg" alt="Cornerstone logo" style="height:38px;">
+        <span class="brand-text">
+          <strong style="color:#fff">Cornerstone Group Of Schools</strong>
+          <small>Est. 2008 · Day &amp; Boarding</small>
+        </span>
+      </a>
+      <button class="mobile-nav-close" id="mobileClose" aria-label="Close menu">&times;</button>
+    </div>
+
+    <a href="index.html" class="mob-link">Home</a>
+
+    <div class="mob-group">
+      <button class="mob-parent" aria-expanded="false" onclick="toggleMobSub(this)">
+        About <span class="mob-chevron">&#8250;</span>
+      </button>
+      <ul class="mob-sub">
+        <li><a href="about.html#story">Our Story</a></li>
+        <li><a href="about.html#mission">Mission &amp; Vision</a></li>
+        <li><a href="about.html#culture">Core Culture</a></li>
+        <li><a href="about.html#leadership">Leadership Team</a></li>
+      </ul>
+    </div>
+
+    <div class="mob-group">
+      <button class="mob-parent" aria-expanded="false" onclick="toggleMobSub(this)">
+        Programmes <span class="mob-chevron">&#8250;</span>
+      </button>
+      <ul class="mob-sub">
+        <li><a href="programmes.html">All Programmes</a></li>
+        <li><a href="programmes.html#preschool">Preschool &amp; Nursery</a></li>
+        <li><a href="programmes.html#primary">Primary School</a></li>
+        <li><a href="programmes.html#secondary">Secondary School</a></li>
+        <li><a href="programmes.html#ict">STEM Lab</a></li>
+        <li><a href="programmes.html#clubs">Recreational Clubs</a></li>
+        <li><a href="programmes.html#sports">Sports &amp; Athletics</a></li>
+        <li><a href="programmes.html#arts">Arts &amp; Culture</a></li>
+      </ul>
+    </div>
+
+    <div class="mob-group">
+      <button class="mob-parent" aria-expanded="false" onclick="toggleMobSub(this)">
+        Admissions <span class="mob-chevron">&#8250;</span>
+      </button>
+      <ul class="mob-sub">
+        <li><a href="admissions.html#process">How to Apply</a></li>
+        <li><a href="admissions.html#requirements">Entry Requirements</a></li>
+        <li><a href="admissions.html#fees">Fees</a></li>
+        <li><a href="admissions.html#faq">FAQs</a></li>
+      </ul>
+    </div>
+
+    <a href="contact.html" class="mob-link active">Contact</a>
+
+    <div class="mobile-nav-ctas">
+      <a href="admissions.html#portal" class="btn btn-outline">Portal Login</a>
+      <a href="admissions.html" class="btn btn-secondary">Apply Now →</a>
+    </div>
+  </div>
+
+  <!-- MOBILE OVERLAY BACKDROP -->
+  <div class="mobile-nav-backdrop" id="mobileBackdrop"></div>
+
+  <!-- PAGE HEADER -->
+  <header class="page-header">
+    <div class="container">
+      <h1>Contact Admissions</h1>
+      <div class="breadcrumbs">
+        <a href="index.html">Home</a> &nbsp;/&nbsp; Contact Us
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTACT GRID SECTION -->
+  <section class="container contact-section">
+    <div class="contact-grid">
+      <!-- Left Column: Contact info -->
+      <div class="contact-info fade-up">
+        <div class="section-label">Get in Touch</div>
+        <h2>Reach Out to Our Admissions Office</h2>
+        <p style="color:var(--muted); margin-bottom: 30px;">Have questions about entry requirements, boarding house slots, or fee schedules? Send us a message or visit our administrative office directly.</p>
+
+        <div class="contact-info-list">
+          <div class="contact-info-item">
+            <div class="contact-info-icon">📍</div>
+            <div>
+              <h4>Campus Address</h4>
+              <p>New Iyaji Layout, Oyo, Oyo State, Nigeria.</p>
+            </div>
+          </div>
+
+          <div class="contact-info-item">
+            <div class="contact-info-icon">📞</div>
+            <div>
+              <h4>Phone Inquiry Lines</h4>
+              <p><a href="tel:+2348103626011">+234 810 362 6011</a></p>
+              <p><a href="tel:+2348035319729">+234 803 531 9729</a> (Admin)</p>
+            </div>
+          </div>
+
+          <div class="contact-info-item">
+            <div class="contact-info-icon">✉️</div>
+            <div>
+              <h4>Email Contacts</h4>
+              <p><a href="mailto:info@cornerstonecollege.com">info@cornerstonecollege.com</a></p>
+              <p><a href="mailto:admissions@cornerstonecollege.com">admissions@cornerstonecollege.com</a></p>
+            </div>
+          </div>
+
+          <div class="contact-info-item">
+            <div class="contact-info-icon" style="color: #25D366; background-color: rgba(37, 211, 102, 0.1);">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+              </svg>
+            </div>
+            <div>
+              <h4>WhatsApp Support</h4>
+              <p><a href="https://wa.me/2348035319729" target="_blank">Chat Admissions Officer (+234 803 531 9729)</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Conversational Form (yuyu.ng style) -->
+      <div class="contact-form-col fade-up stagger-2">
+        <div class="convo-card" id="schoolInquiryWizard">
+          
+          <!-- Top Progress Tracker -->
+          <div class="convo-progress-container" id="convoProgress">
+            <div class="convo-progress-meta">
+              <span>Interactive Inquiry</span>
+              <span class="convo-progress-step" id="convoStepLabel">Step 1 of 6</span>
+            </div>
+            <div class="convo-progress-track">
+              <div class="convo-progress-bar" id="convoProgressBar"></div>
+            </div>
+          </div>
+
+          <!-- Step 0: Name -->
+          <div class="convo-q active" data-step="0">
+            <div class="convo-badge">👋 Hello &amp; Welcome</div>
+            <h3 class="convo-title">What is your name?</h3>
+            <p class="convo-hint">Your full name or first name will do just fine.</p>
+            <input type="text" class="convo-input" id="q-name" placeholder="e.g. Mr. Babatunde Alabi" autofocus />
+          </div>
+
+          <!-- Step 1: Inquiring As -->
+          <div class="convo-q" data-step="1">
+            <div class="convo-badge">Nice to meet you, <span class="convo-echo-name">friend</span> 🙌</div>
+            <h3 class="convo-title">Who are you inquiring as?</h3>
+            <p class="convo-hint">Select the option that best describes you:</p>
+            <div class="convo-options" id="q-role-options">
+              <button type="button" class="convo-pill" data-value="Prospective Parent">👨‍👩‍👧 Prospective Parent</button>
+              <button type="button" class="convo-pill" data-value="Current Parent / Guardian">🎓 Current Parent / Guardian</button>
+              <button type="button" class="convo-pill" data-value="Student / Applicant">🧑‍🎓 Prospective Student</button>
+              <button type="button" class="convo-pill" data-value="Educator / Job Applicant">💼 Educator / Job Applicant</button>
+              <button type="button" class="convo-pill" data-value="Alumnus">🤝 Alumnus / Community</button>
+              <button type="button" class="convo-pill" data-value="Other">✨ Other</button>
+            </div>
+            <input type="text" class="convo-input" id="q-role-other" placeholder="Please specify who you are inquiring as..." style="display: none; margin-top: 14px;" />
+          </div>
+
+          <!-- Step 2: Academic Level -->
+          <div class="convo-q" data-step="2">
+            <div class="convo-badge">Academic Level 🏫</div>
+            <h3 class="convo-title">Which academic level are you interested in?</h3>
+            <p class="convo-hint">Select the school section:</p>
+            <div class="convo-options" id="q-level-options">
+              <button type="button" class="convo-pill" data-value="Preschool & Crèche">🧸 Preschool &amp; Crèche</button>
+              <button type="button" class="convo-pill" data-value="Nursery & Primary School">🎒 Nursery &amp; Primary School</button>
+              <button type="button" class="convo-pill" data-value="Junior Secondary (JSS 1 - 3)">📚 Junior Secondary (JSS 1 - 3)</button>
+              <button type="button" class="convo-pill" data-value="Senior Secondary (SSS 1 - 3)">🎓 Senior Secondary (SSS 1 - 3)</button>
+              <button type="button" class="convo-pill" data-value="Boarding House Facility">🛏️ Boarding House Facility</button>
+              <button type="button" class="convo-pill" data-value="General School Inquiry">🏫 General School Inquiry</button>
+            </div>
+          </div>
+
+          <!-- Step 3: Purpose of Contact -->
+          <div class="convo-q" data-step="3">
+            <div class="convo-badge">Inquiry Goal 🎯</div>
+            <h3 class="convo-title">What is the primary purpose of your inquiry?</h3>
+            <p class="convo-hint">How can our admissions officer best assist you?</p>
+            <div class="convo-options" id="q-purpose-options">
+              <button type="button" class="convo-pill" data-value="2026/2027 Admissions">📝 2026/2027 Admissions</button>
+              <button type="button" class="convo-pill" data-value="Book a Campus Visit & Tour">🏫 Book a Campus Visit &amp; Tour</button>
+              <button type="button" class="convo-pill" data-value="Tuition & Boarding Fees">💰 Tuition &amp; Boarding Fees</button>
+              <button type="button" class="convo-pill" data-value="Entrance Examination Details">📋 Entrance Exam Details</button>
+              <button type="button" class="convo-pill" data-value="General Inquiry / Other">💬 General Inquiries</button>
+            </div>
+          </div>
+
+          <!-- Step 4: Contact Information -->
+          <div class="convo-q" data-step="4">
+            <div class="convo-badge">Contact Details 📱</div>
+            <h3 class="convo-title">How can our team get back to you?</h3>
+            <p class="convo-hint">Provide your active phone number / WhatsApp and email address:</p>
+            <div class="convo-input-grid">
+              <div class="convo-input-group">
+                <label class="convo-input-label" for="q-phone">Phone / WhatsApp Number</label>
+                <input type="tel" class="convo-input" id="q-phone" placeholder="e.g. +234 806 030 7628" />
+              </div>
+              <div class="convo-input-group">
+                <label class="convo-input-label" for="q-email">Email Address</label>
+                <input type="email" class="convo-input" id="q-email" placeholder="e.g. parent@example.com" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 5: Message / Additional Details -->
+          <div class="convo-q" data-step="5">
+            <div class="convo-badge">Final Step ✍️</div>
+            <h3 class="convo-title">Any specific questions or child details?</h3>
+            <p class="convo-hint">Optional: Tell us about your child's age, previous school, or any special requests.</p>
+            <textarea class="convo-input convo-textarea" id="q-message" placeholder="e.g. We are moving to Oyo and looking to enroll our child in JSS 1 next session..."></textarea>
+          </div>
+
+          <!-- Step 6: Dispatch / Choose How to Send (yuyu.ng signature) -->
+          <div class="convo-q" data-step="send">
+            <div class="convo-badge" style="background: rgba(37, 211, 102, 0.1); color: #16803c;">All Done! 🎉</div>
+            <h3 class="convo-title">How would you like to submit this?</h3>
+            <p class="convo-hint">Choose your preferred channel below. Your inquiry details are ready to send directly to our admissions team.</p>
+
+            <div class="convo-send-grid">
+              <!-- WhatsApp Option -->
+              <button type="button" class="convo-send-card card-whatsapp" id="sendWhatsappBtn">
+                <div class="convo-send-icon">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                </div>
+                <div>
+                  <div class="convo-send-title">Send via WhatsApp</div>
+                  <div class="convo-send-desc">Opens WhatsApp chat with our Admissions Desk with your inquiry pre-formatted</div>
+                </div>
+                <div class="convo-send-arrow">→</div>
+              </button>
+
+              <!-- Email Option -->
+              <button type="button" class="convo-send-card card-email" id="sendEmailBtn">
+                <div class="convo-send-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                </div>
+                <div>
+                  <div class="convo-send-title">Send via Official Email</div>
+                  <div class="convo-send-desc">Drafts an email directly to admissions@cornerstonecollege.com</div>
+                </div>
+                <div class="convo-send-arrow">→</div>
+              </button>
+
+              <!-- Direct Submit Option -->
+              <button type="button" class="convo-send-card card-direct" id="sendDirectBtn">
+                <div class="convo-send-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                </div>
+                <div>
+                  <div class="convo-send-title">Instant Web Submission</div>
+                  <div class="convo-send-desc">Submit right here on the portal and receive immediate on-screen verification</div>
+                </div>
+                <div class="convo-send-arrow">→</div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Success Screen (Shown after direct submit or choosing a channel) -->
+          <div class="convo-success-box" id="convoSuccessBox">
+            <div class="convo-success-icon">✓</div>
+            <h3 class="convo-success-title">Inquiry Submitted Successfully!</h3>
+            <p class="convo-success-text">
+              Thank you, <strong id="successName">Parent</strong>! Your admissions inquiry has been recorded. Our Admissions Desk will review your details and contact you via phone/email shortly.
+            </p>
+            <button type="button" class="btn btn-outline" id="convoResetBtn" style="border-radius: 50px;">
+              ↺ Start Another Inquiry
+            </button>
+          </div>
+
+          <!-- Bottom Navigation (Back / Continue) -->
+          <div class="convo-nav" id="convoNav">
+            <button type="button" class="convo-nav-btn convo-btn-back" id="convoBtnBack" style="visibility: hidden;">
+              ← Back
+            </button>
+            <button type="button" class="convo-nav-btn convo-btn-next" id="convoBtnNext">
+              Continue →
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Map placeholder block -->
+    <div class="map-container fade-up stagger-2">
+      <div class="map-placeholder">
+        <span class="map-placeholder-icon">🗺️</span>
+        <h3>Interactive Campus Locator</h3>
+        <p>Cornerstone Group Of Schools is situated in a quiet, highly secure layout at New Iyaji, Oyo State. Our campus is easily accessible via the main Eleekaara-Ilora axis.</p>
+        <a href="https://maps.google.com" target="Cornerstone group of school., 6FV5RWP5+96X, community, 6 Cele Rd, Oyo 211172, Oyo" class="btn btn-secondary">Open Google Maps Direction</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="contactSection">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="nav-logo" style="margin-bottom: 20px; display: inline-flex;">
+            <div class="footer-logo-mark">CGS</div>
+            <span class="brand-text">
+              <strong style="color:white; font-size:1.1rem; padding-left: 8px;">Cornerstone Group Of Schools</strong>
+            </span>
+          </a>
+          <p class="footer-brand-text">Cornerstone Group Of Schools provides high-quality preschool, primary, and secondary education in Oyo, Oyo State. Our mandate is to combine academic excellence with strict moral discipline.</p>
+          <div class="social-links">
+            <a href="https://www.facebook.com/share/1CWKuyUSNM" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Facebook">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+              </svg>
+            </a>
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+              </svg>
+            </a>
+            <a href="https://wa.me/2348064382551" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="WhatsApp">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+              </svg>
+            </a>
+            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="LinkedIn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h5>Programmes</h5>
+          <ul>
+            <li><a href="programmes.html#preschool">Preschool &amp; Nursery</a></li>
+            <li><a href="programmes.html#primary">Primary School</a></li>
+            <li><a href="programmes.html#secondary">Secondary School</a></li>
+            <li><a href="programmes.html#ict">STEM &amp; Science Labs</a></li>
+            <li><a href="programmes.html#clubs">Recreational Clubs</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>Our School</h5>
+          <ul>
+            <li><a href="about.html#story">Our Story</a></li>
+            <li><a href="about.html#mission">Mission &amp; Vision</a></li>
+            <li><a href="about.html#leadership">School Leadership</a></li>
+            <li><a href="admissions.html">Admissions</a></li>
+            <li><a href="contact.html">Contact &amp; Map</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>Contact</h5>
+          <ul>
+            <li><a href="tel:+2348064382551">+234 806 438 2551</a></li>
+            <li><a href="https://wa.me/2348064382551">WhatsApp Admissions</a></li>
+            <li><a href="mailto:info@cornerstonecollege.com">info@cornerstonecollege.com</a></li>
+            <li>New Iyaji Layout,</li>
+            <li>Oyo, Oyo State, Nigeria</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Cornerstone Group Of Schools, Oyo. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Use</a></p>
+        <p>Built with Discipline and Excellence.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="assets/js/env.js"></script>
+  <script src="assets/js/supabase-client.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/contact-wizard.js"></script>
+  <script src="assets/js/public-site.js"></script>
+</body>
+</html>

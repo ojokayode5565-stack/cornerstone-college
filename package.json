@@ -1,0 +1,11 @@
+{
+  "name": "cornerstone-college-website",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Christ the Cornerstone Model College website and Supabase-powered admin dashboard",
+  "scripts": {
+    "build:config": "node scripts/build-config.mjs",
+    "start": "npx --yes serve . -l 3000",
+    "test": "node tests/verify.mjs"
+  }
+}

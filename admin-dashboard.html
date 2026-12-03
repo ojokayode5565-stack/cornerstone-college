@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — Cornerstone College</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="stylesheet" href="assets/css/admin.css" />
+</head>
+<body data-page="admin-dashboard">
+
+  <!-- AUTH GUARD OVERLAY (blocks unauthenticated flash until Supabase session & role verified) -->
+  <div class="auth-guard-overlay" id="authGuardOverlay">
+    <div class="admin-spinner" aria-hidden="true"></div>
+    <p style="font-size:0.95rem; font-weight:600; color:#0a3d25;">Verifying administrator session...</p>
+  </div>
+
+  <div class="admin-layout" id="adminAppShell" style="visibility:hidden;">
+
+    <!-- ====================================================
+         SIDEBAR
+         ==================================================== -->
+    <aside class="admin-sidebar" id="adminSidebar">
+
+      <div class="sidebar-logo">
+        <div class="sidebar-logo-mark">CC</div>
+        <div class="sidebar-logo-text">
+          <strong>Admin Portal</strong>
+          <small>Cornerstone College</small>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="sidebar-section-label">MAIN</div>
+        <a class="sidebar-link active" data-section="overview">
+          <span class="nav-icon">🏠</span>
+          <span>Overview</span>
+        </a>
+
+        <div class="sidebar-section-label">PUBLICATIONS</div>
+        <a class="sidebar-link" data-section="announcements">
+          <span class="nav-icon">📢</span>
+          <span>Announcements</span>
+          <span class="nav-badge" id="nav-badge-announcements">0</span>
+        </a>
+        <a class="sidebar-link" data-section="news">
+          <span class="nav-icon">📰</span>
+          <span>News &amp; Articles</span>
+          <span class="nav-badge" id="nav-badge-news">0</span>
+        </a>
+        <a class="sidebar-link" data-section="events">
+          <span class="nav-icon">📅</span>
+          <span>Events &amp; Activities</span>
+          <span class="nav-badge" id="nav-badge-events">0</span>
+        </a>
+        <a class="sidebar-link" data-section="videos">
+          <span class="nav-icon">🎬</span>
+          <span>Videos</span>
+        </a>
+
+        <div class="sidebar-section-label">GALLERIES</div>
+        <a class="sidebar-link" data-section="stem">
+          <span class="nav-icon">💻</span>
+          <span>STEM &amp; Code Lab</span>
+        </a>
+        <a class="sidebar-link" data-section="clubs">
+          <span class="nav-icon">🎭</span>
+          <span>Recreational Clubs</span>
+        </a>
+        <a class="sidebar-link" data-section="sports">
+          <span class="nav-icon">⚽</span>
+          <span>Sports &amp; Athletics</span>
+        </a>
+        <a class="sidebar-link" data-section="arts">
+          <span class="nav-icon">🎨</span>
+          <span>Arts &amp; Culture</span>
+        </a>
+
+        <div class="sidebar-section-label">WEBSITE CONTENT</div>
+        <a class="sidebar-link" data-section="pages">
+          <span class="nav-icon">📄</span>
+          <span>Academic &amp; Pages</span>
+        </a>
+
+        <div class="sidebar-section-label">SYSTEM</div>
+        <a class="sidebar-link" data-section="settings">
+          <span class="nav-icon">⚙️</span>
+          <span>Settings</span>
+        </a>
+        <a class="sidebar-link" href="index.html" target="_blank" rel="noopener noreferrer" style="margin-top:4px;">
+          <span class="nav-icon">🌐</span>
+          <span>View Website</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <div class="sidebar-user-avatar" id="adminAvatar">A</div>
+          <div class="sidebar-user-info" style="min-width:0;">
+            <strong id="adminDisplayName" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Administrator</strong>
+            <small id="adminRoleLabel" style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">admin</small>
+          </div>
+          <button class="sidebar-logout-btn" id="logoutBtn" title="Log Out" type="button">⏻</button>
+        </div>
+      </div>
+
+    </aside>
+
+    <!-- ====================================================
+         MAIN CONTENT
+         ==================================================== -->
+    <main class="admin-main">
+
+      <!-- TOP BAR -->
+      <header class="admin-topbar">
+        <button class="hamburger-btn" id="sidebarToggle" aria-label="Toggle sidebar" type="button">
+          <span></span><span></span><span></span>
+        </button>
+        <div class="topbar-title">
+          <div id="topbarTitle">Dashboard Overview</div>
+          <small id="topbarSub">Connected to Supabase PostgreSQL &amp; Storage</small>
+        </div>
+        <div class="topbar-actions">
+          <a href="index.html" target="_blank" rel="noopener noreferrer" class="topbar-btn topbar-btn-outline">🌐 View Site</a>
+          <button class="topbar-btn topbar-btn-primary" id="logoutBtn2" type="button">⏻ Log Out</button>
+        </div>
+      </header>
+
+      <!-- CONTENT PANELS -->
+      <div class="admin-content">
+
+        <!-- ======================================
+             OVERVIEW SECTION
+             ====================================== -->
+        <section class="admin-section active" id="section-overview">
+
+          <!-- Welcome Banner -->
+          <div style="background:linear-gradient(135deg,#0a3d25,#062315);border-radius:16px;padding:32px;color:white;margin-bottom:28px;position:relative;overflow:hidden;">
+            <div style="position:absolute;top:-60px;right:-60px;width:250px;height:250px;border-radius:50%;background:rgba(255,200,10,0.06);"></div>
+            <div style="position:relative;z-index:1;">
+              <h2 style="font-family:'Outfit',sans-serif;font-size:1.8rem;font-weight:800;margin-bottom:8px;color:white;">Welcome back, <span id="welcomeAdminName">Admin</span> 👋</h2>
+              <p style="color:rgba(255,255,255,0.75);font-size:0.95rem;margin-bottom:24px;">Manage announcements, news articles, upcoming events, galleries, videos, and school academic information. Published updates appear on the public website in real time.</p>
+              <div style="display:flex;gap:12px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-accent" data-goto-create="announcement">📢 New Announcement</button>
+                <button type="button" class="btn" data-goto-create="news" style="background:rgba(255,255,255,0.12);color:white;border:1px solid rgba(255,255,255,0.22);">📰 Publish News</button>
+                <button type="button" class="btn" data-goto-create="event" style="background:rgba(255,255,255,0.12);color:white;border:1px solid rgba(255,255,255,0.22);">📅 Add Event</button>
+                <button type="button" class="btn" data-goto="stem" style="background:rgba(255,255,255,0.12);color:white;border:1px solid rgba(255,255,255,0.22);">🖼️ Galleries</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Stats Cards -->
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon green">📢</div>
+              <div class="stat-info">
+                <strong id="stat-announcements">0</strong>
+                <span>Announcements</span>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon blue">📰</div>
+              <div class="stat-info">
+                <strong id="stat-news">0</strong>
+                <span>News Articles</span>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon yellow">📅</div>
+              <div class="stat-info">
+                <strong id="stat-events">0</strong>
+                <span>School Events</span>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon red">🖼️</div>
+              <div class="stat-info">
+                <strong id="stat-total-gallery">0</strong>
+                <span>Gallery Photos</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Links Grid -->
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;">
+            <div class="admin-card">
+              <div class="admin-card-body" style="padding:20px;">
+                <div style="font-size:2rem;margin-bottom:12px;">🎬</div>
+                <h4 style="font-family:'Outfit',sans-serif;font-weight:700;margin-bottom:6px;color:#1a2420;">Showcase Videos</h4>
+                <p style="font-size:0.82rem;color:#6b7a74;margin-bottom:14px;"><span id="stat-videos">0</span> videos managed</p>
+                <button type="button" class="btn btn-outline btn-sm" data-goto="videos">Manage →</button>
+              </div>
+            </div>
+            <div class="admin-card">
+              <div class="admin-card-body" style="padding:20px;">
+                <div style="font-size:2rem;margin-bottom:12px;">💻</div>
+                <h4 style="font-family:'Outfit',sans-serif;font-weight:700;margin-bottom:6px;color:#1a2420;">STEM Gallery</h4>
+                <p style="font-size:0.82rem;color:#6b7a74;margin-bottom:14px;"><span id="stat-stem">0</span> images uploaded</p>
+                <button type="button" class="btn btn-outline btn-sm" data-goto="stem">Manage →</button>
+              </div>
+            </div>
+            <div class="admin-card">
+              <div class="admin-card-body" style="padding:20px;">
+                <div style="font-size:2rem;margin-bottom:12px;">🎭</div>
+                <h4 style="font-family:'Outfit',sans-serif;font-weight:700;margin-bottom:6px;color:#1a2420;">Clubs Gallery</h4>
+                <p style="font-size:0.82rem;color:#6b7a74;margin-bottom:14px;"><span id="stat-clubs">0</span> images uploaded</p>
+                <button type="button" class="btn btn-outline btn-sm" data-goto="clubs">Manage →</button>
+              </div>
+            </div>
+            <div class="admin-card">
+              <div class="admin-card-body" style="padding:20px;">
+                <div style="font-size:2rem;margin-bottom:12px;">⚽</div>
+                <h4 style="font-family:'Outfit',sans-serif;font-weight:700;margin-bottom:6px;color:#1a2420;">Sports Gallery</h4>
+                <p style="font-size:0.82rem;color:#6b7a74;margin-bottom:14px;"><span id="stat-sports">0</span> images uploaded</p>
+                <button type="button" class="btn btn-outline btn-sm" data-goto="sports">Manage →</button>
+              </div>
+            </div>
+            <div class="admin-card">
+              <div class="admin-card-body" style="padding:20px;">
+                <div style="font-size:2rem;margin-bottom:12px;">🎨</div>
+                <h4 style="font-family:'Outfit',sans-serif;font-weight:700;margin-bottom:6px;color:#1a2420;">Arts Gallery</h4>
+                <p style="font-size:0.82rem;color:#6b7a74;margin-bottom:14px;"><span id="stat-arts">0</span> images uploaded</p>
+                <button type="button" class="btn btn-outline btn-sm" data-goto="arts">Manage →</button>
+              </div>
+            </div>
+            <div class="admin-card">
+              <div class="admin-card-body" style="padding:20px;">
+                <div style="font-size:2rem;margin-bottom:12px;">📄</div>
+                <h4 style="font-family:'Outfit',sans-serif;font-weight:700;margin-bottom:6px;color:#1a2420;">Academic &amp; Pages</h4>
+                <p style="font-size:0.82rem;color:#6b7a74;margin-bottom:14px;"><span id="stat-pages">0</span> editable sections</p>
+                <button type="button" class="btn btn-outline btn-sm" data-goto="pages">Manage →</button>
+              </div>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- ======================================
+             ANNOUNCEMENTS SECTION
+             ====================================== -->
+        <section class="admin-section" id="section-announcements">
+          <div class="admin-card">
+            <div class="admin-card-header">
+              <div>
+                <h3>📢 School Announcements &amp; Notices</h3>
+                <p>Published notices appear automatically in the announcements notice board on the homepage.</p>
+              </div>
+              <button type="button" class="btn btn-primary" id="btnAddAnnouncement">+ New Announcement</button>
+            </div>
+            <div class="admin-card-body">
+              <div class="cms-toolbar">
+                <div class="cms-toolbar-filters">
+                  <input type="search" class="cms-search-input" id="searchAnnouncements" placeholder="Search announcements..." />
+                  <select class="cms-filter-select" id="filterAnnouncementsStatus">
+                    <option value="all">All Statuses</option>
+                    <option value="published">Published</option>
+                    <option value="draft">Draft</option>
+                  </select>
+                </div>
+              </div>
+              <div class="cms-list" id="announcementsList"></div>
+              <div class="pagination-bar" id="announcementsPagination"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ======================================
+             NEWS & ARTICLES SECTION
+             ====================================== -->
+        <section class="admin-section" id="section-news">
+          <div class="admin-card">
+            <div class="admin-card-header">
+              <div>
+                <h3>📰 News &amp; Articles</h3>
+                <p>Publish school news, achievements, and articles with cover photography stored in Supabase Storage.</p>
+              </div>
+              <button type="button" class="btn btn-primary" id="btnAddNews">+ New Article</button>
+            </div>
+            <div class="admin-card-body">
+              <div class="cms-toolbar">
+                <div class="cms-toolbar-filters">
+                  <input type="search" class="cms-search-input" id="searchNews" placeholder="Search news articles..." />
+                  <select class="cms-filter-select" id="filterNewsStatus">
+                    <option value="all">All Statuses</option>
+                    <option value="published">Published</option>
+                    <option value="draft">Draft</option>
+                  </select>
+                </div>
+              </div>
+              <div class="cms-list" id="newsList"></div>
+              <div class="pagination-bar" id="newsPagination"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ======================================
+             EVENTS & ACTIVITIES SECTION
+             ====================================== -->
+        <section class="admin-section" id="section-events">
+          <div class="admin-card">
+            <div class="admin-card-header">
+              <div>
+                <h3>📅 Upcoming &amp; Past School Events</h3>
+                <p>Manage term dates, entrance examinations, inter-house sports, and cultural programmes.</p>
+              </div>
+              <button type="button" class="btn btn-primary" id="btnAddEvent">+ New Event</button>
+            </div>
+            <div class="admin-card-body">
+              <div class="cms-toolbar">
+                <div class="cms-toolbar-filters">
+                  <input type="search" class="cms-search-input" id="searchEvents" placeholder="Search events..." />
+                  <select class="cms-filter-select" id="filterEventsStatus">
+                    <option value="all">All Statuses</option>
+                    <option value="published">Published</option>
+                    <option value="draft">Draft</option>
+                  </select>
+                </div>
+              </div>
+              <div class="cms-list" id="eventsList"></div>
+              <div class="pagination-bar" id="eventsPagination"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ======================================
+             VIDEO MANAGEMENT SECTION
+             ====================================== -->
+        <section class="admin-section" id="section-videos">
+          <div class="admin-card" style="margin-bottom:24px;">
+            <div class="admin-card-header">
+              <div>
+                <h3>🎬 Website Videos</h3>
+                <p>Videos displayed in the student voices section on the homepage. Supports YouTube embeds or Supabase Storage uploads.</p>
+              </div>
+              <button type="button" class="btn btn-primary" id="btnAddVideo">+ Add Video</button>
+            </div>
+            <div class="admin-card-body">
+              <div class="notice-banner info">
+                ℹ️ <strong>Tip:</strong> YouTube embeds load fastest. Uploaded video files (max 100MB) are stored securely in Supabase Storage.
+              </div>
+              <div class="video-list" id="videoList"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ======================================
+             GALLERY SECTIONS (STEM, CLUBS, SPORTS, ARTS)
+             ====================================== -->
+        <section class="admin-section" id="section-stem">
+          <div class="admin-card">
+            <div class="admin-card-header">
+              <div>
+                <h3>💻 STEM &amp; Code Lab Gallery</h3>
+                <p>Images displayed in the STEM gallery slider on the Programmes page.</p>
+              </div>
+              <button type="button" class="btn btn-primary" data-add-gallery="stem">+ Add Image</button>
+            </div>
+            <div class="admin-card-body">
+              <div class="notice-banner info">ℹ️ Images are stored in Supabase Storage and auto-rotate every 10 seconds on the website. Draft images stay hidden from visitors.</div>
+              <div class="gallery-grid" id="galleryGrid-stem"></div>
+              <div class="pagination-bar" id="galleryPagination-stem"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="admin-section" id="section-clubs">
+          <div class="admin-card">
+            <div class="admin-card-header">
+              <div>
+                <h3>🎭 Recreational Clubs Gallery</h3>
+                <p>Images displayed in the Recreational Clubs section on the Programmes page.</p>
+              </div>
+              <button type="button" class="btn btn-primary" data-add-gallery="clubs">+ Add Image</button>
+            </div>
+            <div class="admin-card-body">
+              <div class="notice-banner info">ℹ️ Published images sync automatically to the public Clubs gallery.</div>
+              <div class="gallery-grid" id="galleryGrid-clubs"></div>
+              <div class="pagination-bar" id="galleryPagination-clubs"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="admin-section" id="section-sports">
+          <div class="admin-card">
+            <div class="admin-card-header">
+              <div>
+                <h3>⚽ Sports &amp; Athletics Gallery</h3>
+                <p>Images displayed in the Sports section on the Programmes page.</p>
+              </div>
+              <button type="button" class="btn btn-primary" data-add-gallery="sports">+ Add Image</button>
+            </div>
+            <div class="admin-card-body">
+              <div class="notice-banner info">ℹ️ Published images sync automatically to the public Sports gallery.</div>
+              <div class="gallery-grid" id="galleryGrid-sports"></div>
+              <div class="pagination-bar" id="galleryPagination-sports"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="admin-section" id="section-arts">
+          <div class="admin-card">
+            <div class="admin-card-header">
+              <div>
+                <h3>🎨 Arts &amp; Culture Gallery</h3>
+                <p>Images displayed in the Arts &amp; Culture section on the Programmes page.</p>
+              </div>
+              <button type="button" class="btn btn-primary" data-add-gallery="arts">+ Add Image</button>
+            </div>
+            <div class="admin-card-body">
+              <div class="notice-banner info">ℹ️ Published images sync automatically to the public Arts gallery.</div>
+              <div class="gallery-grid" id="galleryGrid-arts"></div>
+              <div class="pagination-bar" id="galleryPagination-arts"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ======================================
+             ACADEMIC & EDITABLE PAGES SECTION
+             ====================================== -->
+        <section class="admin-section" id="section-pages">
+          <div class="admin-card">
+            <div class="admin-card-header">
+              <div>
+                <h3>📄 Academic Information, Achievements &amp; Page Content</h3>
+                <p>Edit school welcome message, achievements &amp; metrics, academic levels (Preschool, Primary, Secondary), About Us, and Admissions guidelines.</p>
+              </div>
+              <button type="button" class="btn btn-primary" id="btnAddPage">+ Add Page Block</button>
+            </div>
+            <div class="admin-card-body">
+              <div class="cms-toolbar">
+                <div class="cms-toolbar-filters">
+                  <input type="search" class="cms-search-input" id="searchPages" placeholder="Search page blocks..." />
+                  <select class="cms-filter-select" id="filterPagesGroup">
+                    <option value="all">All Sections</option>
+                    <option value="home">Home</option>
+                    <option value="achievements">Achievements</option>
+                    <option value="academics">Academics</option>
+                    <option value="about">About</option>
+                    <option value="admissions">Admissions</option>
+                  </select>
+                </div>
+              </div>
+              <div class="cms-list" id="pagesList"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ======================================
+             SETTINGS SECTION
+             ====================================== -->
+        <section class="admin-section" id="section-settings">
+          <div class="admin-card" style="margin-bottom:24px;">
+            <div class="admin-card-header">
+              <div>
+                <h3>🏫 School Website Settings</h3>
+                <p>Update contact details, academic session, and admissions status shown across the public website.</p>
+              </div>
+            </div>
+            <div class="admin-card-body">
+              <form id="schoolSettingsForm" onsubmit="return false;">
+                <div class="settings-grid">
+                  <div class="form-group">
+                    <label class="form-label" for="setSchoolName">School Name</label>
+                    <input type="text" id="setSchoolName" class="form-control-plain" required />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="setShortName">Short Name</label>
+                    <input type="text" id="setShortName" class="form-control-plain" required />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="setMotto">School Motto</label>
+                    <input type="text" id="setMotto" class="form-control-plain" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="setSession">Current Academic Session</label>
+                    <input type="text" id="setSession" class="form-control-plain" placeholder="e.g. 2026/2027" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="setAdmissionsBadge">Admissions Banner Text</label>
+                    <input type="text" id="setAdmissionsBadge" class="form-control-plain" placeholder="e.g. 2026/2027 Admissions Open" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="setPhonePrimary">Primary Phone</label>
+                    <input type="text" id="setPhonePrimary" class="form-control-plain" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="setWhatsapp">WhatsApp Number (digits only)</label>
+                    <input type="text" id="setWhatsapp" class="form-control-plain" placeholder="2348060307628" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="setEmailInfo">Official Info Email</label>
+                    <input type="email" id="setEmailInfo" class="form-control-plain" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="setEmailAdmissions">Admissions Email</label>
+                    <input type="email" id="setEmailAdmissions" class="form-control-plain" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="setAddress">Campus Address</label>
+                    <input type="text" id="setAddress" class="form-control-plain" />
+                  </div>
+                </div>
+                <div class="switch-wrap">
+                  <label class="switch">
+                    <input type="checkbox" id="setAdmissionsOpen" checked />
+                    <span class="switch-slider"></span>
+                  </label>
+                  <span style="font-size:0.9rem;font-weight:600;">Admissions Open Status (displays active admissions notice on website)</span>
+                </div>
+                <div style="margin-top:12px;">
+                  <button type="submit" class="btn btn-primary" id="saveSettingsBtn">💾 Save Website Settings</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <div class="admin-card" style="margin-bottom:24px;">
+            <div class="admin-card-header">
+              <div>
+                <h3>👤 Administrator Account &amp; Security</h3>
+                <p>Manage your administrator profile and update your Supabase Auth password.</p>
+              </div>
+            </div>
+            <div class="admin-card-body">
+              <div class="settings-grid" style="margin-bottom:20px;">
+                <div class="form-group">
+                  <label class="form-label" for="profileFullName">Full Name</label>
+                  <input type="text" id="profileFullName" class="form-control-plain" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Email &amp; Assigned Role</label>
+                  <input type="text" id="profileEmailRole" class="form-control-plain" disabled style="background:#f4f7f5;color:#6b7a74;" />
+                </div>
+              </div>
+              <button type="button" class="btn btn-outline" id="saveProfileBtn" style="margin-bottom:24px;">Save Profile Name</button>
+
+              <hr style="border:none;border-top:1px solid var(--admin-border);margin:20px 0;" />
+
+              <h4 style="font-family:'Outfit',sans-serif;font-weight:700;margin-bottom:12px;">Change Password</h4>
+              <div class="settings-grid">
+                <div class="form-group">
+                  <label class="form-label" for="settingsNewPw">New Password (min 8 chars)</label>
+                  <input type="password" id="settingsNewPw" class="form-control-plain" minlength="8" autocomplete="new-password" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="settingsConfirmPw">Confirm New Password</label>
+                  <input type="password" id="settingsConfirmPw" class="form-control-plain" minlength="8" autocomplete="new-password" />
+                </div>
+              </div>
+              <button type="button" class="btn btn-primary" id="changePasswordBtn">🔒 Update Password</button>
+            </div>
+          </div>
+
+          <div class="admin-card">
+            <div class="admin-card-header">
+              <div>
+                <h3>📥 Database Backup Export</h3>
+                <p>Download a JSON snapshot of all website records from Supabase.</p>
+              </div>
+              <button type="button" class="btn btn-outline" id="exportDataBtn">📥 Export JSON Backup</button>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- ====================================================
+       MODAL: ADD / EDIT ANNOUNCEMENT
+       ==================================================== -->
+  <div class="modal-backdrop" id="modalAnnouncement" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <h3 id="annModalTitle">New Announcement</h3>
+          <p>Create or update a school notice. Save as draft or publish immediately.</p>
+        </div>
+        <button type="button" class="modal-close" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="announcementForm" onsubmit="return false;">
+          <div class="form-group">
+            <label class="form-label" for="aTitle">Title *</label>
+            <input type="text" id="aTitle" class="form-control-plain" placeholder="e.g. Mid-Term Break Notice" required />
+          </div>
+          <div class="admin-form-row">
+            <div class="form-group">
+              <label class="form-label" for="aCategory">Category</label>
+              <select id="aCategory" class="form-control-plain">
+                <option value="general">General</option>
+                <option value="academic">Academic</option>
+                <option value="admissions">Admissions</option>
+                <option value="urgent">Urgent Notice</option>
+                <option value="holiday">Holiday / Break</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="aPriority">Priority</label>
+              <select id="aPriority" class="form-control-plain">
+                <option value="normal">Normal</option>
+                <option value="important">Important</option>
+                <option value="urgent">Urgent</option>
+              </select>
+            </div>
+          </div>
+          <div class="admin-form-row">
+            <div class="form-group">
+              <label class="form-label" for="aStatus">Publication Status</label>
+              <select id="aStatus" class="form-control-plain">
+                <option value="draft">Draft (Hidden from public)</option>
+                <option value="published">Published (Visible on website)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="aExpires">Expires At (Optional)</label>
+              <input type="datetime-local" id="aExpires" class="form-control-plain" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="aContent">Announcement Message *</label>
+            <textarea id="aContent" class="form-control-plain" rows="4" placeholder="Enter the full announcement details..." required></textarea>
+          </div>
+          <div class="switch-wrap" style="padding-top:0;">
+            <label class="switch">
+              <input type="checkbox" id="aPinned" />
+              <span class="switch-slider"></span>
+            </label>
+            <span style="font-size:0.88rem;font-weight:600;">Pin announcement to top</span>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Optional Attachment Image</label>
+            <div class="img-preview-wrap" id="annImgPreview" style="margin-bottom:10px;">
+              <span>🖼️ No image selected</span>
+            </div>
+            <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+              <input type="file" id="annImageInput" accept="image/*" style="font-size:0.85rem;" />
+              <button type="button" class="btn btn-outline btn-sm" id="annClearImgBtn" style="display:none;">Remove Image</button>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" data-close-modal>Cancel</button>
+        <button type="button" class="btn btn-warning" id="saveAnnDraftBtn">Save as Draft</button>
+        <button type="button" class="btn btn-primary" id="saveAnnBtn">💾 Save &amp; Apply</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================================================
+       MODAL: ADD / EDIT NEWS ARTICLE
+       ==================================================== -->
+  <div class="modal-backdrop" id="modalNews" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <h3 id="newsModalTitle">New News Article</h3>
+          <p>Publish stories and school highlights with cover images.</p>
+        </div>
+        <button type="button" class="modal-close" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="newsForm" onsubmit="return false;">
+          <div class="form-group">
+            <label class="form-label" for="nTitle">Headline *</label>
+            <input type="text" id="nTitle" class="form-control-plain" placeholder="e.g. Cornerstone Wins Regional Science Fair" required />
+          </div>
+          <div class="admin-form-row">
+            <div class="form-group">
+              <label class="form-label" for="nCategory">Category</label>
+              <select id="nCategory" class="form-control-plain">
+                <option value="school-life">School Life</option>
+                <option value="academics">Academics</option>
+                <option value="achievements">Achievements</option>
+                <option value="stem">STEM &amp; Innovation</option>
+                <option value="sports">Sports</option>
+                <option value="community">Community</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="nStatus">Publication Status</label>
+              <select id="nStatus" class="form-control-plain">
+                <option value="draft">Draft (Hidden)</option>
+                <option value="published">Published (Live)</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="nSummary">Short Summary</label>
+            <input type="text" id="nSummary" class="form-control-plain" placeholder="Brief summary displayed on article cards" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="nContent">Full Article Content *</label>
+            <textarea id="nContent" class="form-control-plain" rows="5" placeholder="Write the full article..." required></textarea>
+          </div>
+          <div class="switch-wrap" style="padding-top:0;">
+            <label class="switch">
+              <input type="checkbox" id="nFeatured" />
+              <span class="switch-slider"></span>
+            </label>
+            <span style="font-size:0.88rem;font-weight:600;">Feature this article</span>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Cover Image (Stored in Supabase Storage)</label>
+            <div class="img-preview-wrap" id="newsImgPreview">
+              <span>🖼️ Preview appears here</span>
+            </div>
+            <div class="upload-zone" id="newsUploadZone" style="padding:20px;">
+              <span class="upload-zone-icon" style="font-size:1.8rem;">📷</span>
+              <h4>Drop cover image or click to browse</h4>
+              <p>JPG, PNG, WebP · Max 10MB</p>
+              <input type="file" id="newsImageInput" accept="image/*" />
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" id="newsClearImgBtn" style="display:none;margin-top:8px;">Remove Image</button>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" data-close-modal>Cancel</button>
+        <button type="button" class="btn btn-warning" id="saveNewsDraftBtn">Save as Draft</button>
+        <button type="button" class="btn btn-primary" id="saveNewsBtn">💾 Save Article</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================================================
+       MODAL: ADD / EDIT EVENT
+       ==================================================== -->
+  <div class="modal-backdrop" id="modalEvent" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <h3 id="eventModalTitle">New School Event</h3>
+          <p>Add an upcoming or past activity to the school calendar.</p>
+        </div>
+        <button type="button" class="modal-close" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="eventForm" onsubmit="return false;">
+          <div class="form-group">
+            <label class="form-label" for="eTitle">Event Title *</label>
+            <input type="text" id="eTitle" class="form-control-plain" placeholder="e.g. Inter-House Sports Festival" required />
+          </div>
+          <div class="admin-form-row">
+            <div class="form-group">
+              <label class="form-label" for="eDate">Start Date &amp; Time *</label>
+              <input type="datetime-local" id="eDate" class="form-control-plain" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="eEndDate">End Date &amp; Time (Optional)</label>
+              <input type="datetime-local" id="eEndDate" class="form-control-plain" />
+            </div>
+          </div>
+          <div class="admin-form-row">
+            <div class="form-group">
+              <label class="form-label" for="eCategory">Category</label>
+              <select id="eCategory" class="form-control-plain">
+                <option value="academic">Academic</option>
+                <option value="admissions">Admissions</option>
+                <option value="sports">Sports</option>
+                <option value="cultural">Cultural</option>
+                <option value="spiritual">Spiritual / Fellowship</option>
+                <option value="pta">PTA / Parents</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="eStatus">Publication Status</label>
+              <select id="eStatus" class="form-control-plain">
+                <option value="draft">Draft (Hidden)</option>
+                <option value="published">Published (Live)</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="eLocation">Venue / Location</label>
+            <input type="text" id="eLocation" class="form-control-plain" placeholder="e.g. Main Assembly Hall, Cornerstone Campus" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="eDesc">Event Description *</label>
+            <textarea id="eDesc" class="form-control-plain" rows="4" placeholder="Details about the event..." required></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Event Banner Image</label>
+            <div class="img-preview-wrap" id="eventImgPreview">
+              <span>🖼️ Preview appears here</span>
+            </div>
+            <div class="upload-zone" id="eventUploadZone" style="padding:20px;">
+              <span class="upload-zone-icon" style="font-size:1.8rem;">📷</span>
+              <h4>Drop event image or click to browse</h4>
+              <p>JPG, PNG, WebP · Max 10MB</p>
+              <input type="file" id="eventImageInput" accept="image/*" />
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" id="eventClearImgBtn" style="display:none;margin-top:8px;">Remove Image</button>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" data-close-modal>Cancel</button>
+        <button type="button" class="btn btn-warning" id="saveEventDraftBtn">Save as Draft</button>
+        <button type="button" class="btn btn-primary" id="saveEventBtn">💾 Save Event</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================================================
+       MODAL: ADD / EDIT VIDEO
+       ==================================================== -->
+  <div class="modal-backdrop" id="modalAddVideo" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <h3 id="videoModalTitle">Add New Video</h3>
+          <p>Add a YouTube embed URL or upload a video file to Supabase Storage.</p>
+        </div>
+        <button type="button" class="modal-close" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="videoForm" onsubmit="return false;">
+          <div class="form-group">
+            <label class="form-label" for="vTitle">Video Title *</label>
+            <input type="text" id="vTitle" class="form-control-plain" placeholder="e.g. Robotics Showcase 2026" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="vDesc">Short Description</label>
+            <textarea id="vDesc" class="form-control-plain" placeholder="Brief description displayed below the video..." rows="3"></textarea>
+          </div>
+          <div class="admin-form-row">
+            <div class="form-group">
+              <label class="form-label" for="vType">Video Source Type</label>
+              <select id="vType" class="form-control-plain">
+                <option value="youtube">📺 YouTube Embed URL</option>
+                <option value="file">📁 Upload Video File</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="vStatus">Publication Status</label>
+              <select id="vStatus" class="form-control-plain">
+                <option value="published">Published (Live)</option>
+                <option value="draft">Draft (Hidden)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group" id="ytUrlRow">
+            <label class="form-label" for="vYTUrl">YouTube Video URL or Embed URL</label>
+            <input type="url" id="vYTUrl" class="form-control-plain" placeholder="https://www.youtube.com/watch?v=..." />
+          </div>
+
+          <div id="fileUploadRow" style="display:none;">
+            <label class="form-label">Upload Video File</label>
+            <div class="upload-zone" id="videoUploadZone">
+              <span class="upload-zone-icon">🎬</span>
+              <h4>Drop video here or click to browse</h4>
+              <p>Supports MP4, WebM, OGG · Max 100MB</p>
+              <input type="file" id="videoFileInput" accept="video/*" />
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-top:16px;">
+            <label class="form-label">Preview</label>
+            <div class="img-preview-wrap" id="videoPrv">
+              <span style="font-size:2rem;">🎬</span>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" data-close-modal>Cancel</button>
+        <button type="button" class="btn btn-primary" id="saveVideoBtn">💾 Save Video</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================================================
+       MODAL: ADD / EDIT GALLERY IMAGE
+       ==================================================== -->
+  <div class="modal-backdrop" id="modalAddImage" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <h3 id="imgModalTitle">Add Image</h3>
+          <p>Upload or replace a photograph stored in Supabase Storage.</p>
+        </div>
+        <button type="button" class="modal-close" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="imgForm" onsubmit="return false;">
+          <div class="img-preview-wrap" id="imgPreview" style="margin-bottom:16px;">
+            <span>🖼️ Preview appears here</span>
+          </div>
+
+          <div class="upload-zone" id="imageUploadZone" style="margin-bottom:16px;">
+            <span class="upload-zone-icon">📷</span>
+            <h4>Drop image here or click to browse</h4>
+            <p>Supports JPG, PNG, WebP, GIF · Max 10MB</p>
+            <input type="file" id="imageFileInput" accept="image/*" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="iCaption">Image Title / Caption *</label>
+            <input type="text" id="iCaption" class="form-control-plain" placeholder="e.g. Students during Python Workshop" required />
+          </div>
+          <div class="admin-form-row">
+            <div class="form-group">
+              <label class="form-label" for="iStatus">Publication Status</label>
+              <select id="iStatus" class="form-control-plain">
+                <option value="published">Published (Live)</option>
+                <option value="draft">Draft (Hidden)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="iSortOrder">Display Order</label>
+              <input type="number" id="iSortOrder" class="form-control-plain" value="0" min="0" />
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" data-close-modal>Cancel</button>
+        <button type="button" class="btn btn-primary" id="saveImageBtn">💾 Save Image</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================================================
+       MODAL: ADD / EDIT ACADEMIC & PAGE CONTENT
+       ==================================================== -->
+  <div class="modal-backdrop" id="modalPage" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <h3 id="pageModalTitle">Edit Page Content</h3>
+          <p>Update academic information, achievements, or website page copy.</p>
+        </div>
+        <button type="button" class="modal-close" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="pageForm" onsubmit="return false;">
+          <div class="admin-form-row">
+            <div class="form-group">
+              <label class="form-label" for="pSlug">Section Slug *</label>
+              <input type="text" id="pSlug" class="form-control-plain" placeholder="e.g. academics-preschool" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="pGroup">Website Group</label>
+              <select id="pGroup" class="form-control-plain">
+                <option value="home">Home</option>
+                <option value="achievements">Achievements</option>
+                <option value="academics">Academics</option>
+                <option value="about">About</option>
+                <option value="admissions">Admissions</option>
+                <option value="general">General</option>
+              </select>
+            </div>
+          </div>
+          <div class="admin-form-row">
+            <div class="form-group">
+              <label class="form-label" for="pTitle">Heading / Title *</label>
+              <input type="text" id="pTitle" class="form-control-plain" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="pSubtitle">Section Eyebrow / Subtitle</label>
+              <input type="text" id="pSubtitle" class="form-control-plain" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="pContent">Main Content *</label>
+            <textarea id="pContent" class="form-control-plain" rows="5" required></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="pMetadata">Structured Highlights / Metadata (JSON, optional)</label>
+            <textarea id="pMetadata" class="form-control-plain" rows="4" style="font-family:monospace;font-size:0.82rem;"></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="pStatus">Publication Status</label>
+            <select id="pStatus" class="form-control-plain">
+              <option value="published">Published (Live)</option>
+              <option value="draft">Draft (Hidden)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Section Image (Optional)</label>
+            <div class="img-preview-wrap" id="pageImgPreview">
+              <span>🖼️ No image selected</span>
+            </div>
+            <input type="file" id="pageImageInput" accept="image/*" style="font-size:0.85rem;" />
+            <button type="button" class="btn btn-outline btn-sm" id="pageClearImgBtn" style="display:none;margin-top:8px;">Remove Image</button>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" data-close-modal>Cancel</button>
+        <button type="button" class="btn btn-primary" id="savePageBtn">💾 Save Content</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================================================
+       MODAL: DELETE CONFIRMATION
+       ==================================================== -->
+  <div class="modal-backdrop" id="modalConfirmDelete" role="dialog" aria-modal="true">
+    <div class="modal" style="max-width:440px;">
+      <div class="modal-header">
+        <div>
+          <h3>Confirm Permanent Deletion</h3>
+          <p>This action cannot be undone.</p>
+        </div>
+        <button type="button" class="modal-close" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p id="confirmDeleteMessage" style="font-size:0.95rem;color:#1a2420;line-height:1.6;">Are you sure you want to delete this item?</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" data-close-modal>Cancel</button>
+        <button type="button" class="btn btn-danger" id="confirmDeleteBtn">🗑️ Delete Permanently</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="assets/js/env.js"></script>
+  <script src="assets/js/supabase-client.js"></script>
+  <script src="assets/js/admin.js"></script>
+</body>
+</html>
